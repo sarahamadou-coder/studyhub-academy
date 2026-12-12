@@ -402,9 +402,10 @@ export function buildAdminCsv(users) {
   return '\uFEFF' + lines.join('\r\n');
 }
 
-function redirectUrl() {
-  if (typeof location === 'undefined') return '';
-  return location.origin + location.pathname;
+export function authEmailEndpoint(action, loc = globalThis.location) {
+  const endpoint = `/auth/v1/${action}`;
+  if (!loc) return endpoint;
+  return `${endpoint}?${new URLSearchParams({redirect_to: loc.origin + loc.pathname})}`;
 }
 
 function authShell(cardContent) {
@@ -582,9 +583,9 @@ export function loginView(root, onAuthenticated) {
     if (!mail) { msg.textContent = 'Saisis d’abord ton adresse e-mail.'; return; }
     resendBtn.disabled = true;
     try {
-      await request('/auth/v1/resend', {
+      await request(authEmailEndpoint('resend'), {
         method: 'POST',
-        body: {type: 'signup', email: mail, options: {emailRedirectTo: redirectUrl()}}
+        body: {type: 'signup', email: mail}
       });
       msg.className = 'auth-message';
       msg.textContent = 'E-mail de confirmation renvoyé. Vérifie ta boîte de réception et tes spams.';
@@ -618,9 +619,9 @@ export function loginView(root, onAuthenticated) {
 
     try {
       if (mode === 'forgot') {
-        await request('/auth/v1/recover', {
+        await request(authEmailEndpoint('recover'), {
           method: 'POST',
-          body: {email: mail, redirect_to: redirectUrl()}
+          body: {email: mail}
         });
         msg.textContent = 'Si un compte existe pour cette adresse, un lien de réinitialisation vient d’être envoyé.';
       } else if (mode === 'signup') {
@@ -631,12 +632,11 @@ export function loginView(root, onAuthenticated) {
         if (!consent.checked) throw Error('Tu dois accepter l’information de confidentialité.');
         if (inviteInput.value.trim()) setPendingInvite(inviteInput.value.trim());
 
-        const result = await request('/auth/v1/signup', {
+        const result = await request(authEmailEndpoint('signup'), {
           method: 'POST',
           body: {
             email: mail,
             password: password.value,
-            options: {emailRedirectTo: redirectUrl()},
             data: {
               first_name: fn,
               last_name: ln,
