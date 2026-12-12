@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17234c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2715%27 fill=%27%2317234c%27/%3E%3Cpath d=%27M15 19q10-5 17 2q7-7 17-2v28q-10-5-17 2q-7-7-17-2z%27 fill=%27none%27 stroke=%27white%27 stroke-width=%274%27/%3E%3C/svg%3E">
+  <title>StudyHub Academy — Plateforme privée de révision</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="mobile-header">
+    <button id="menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sidebar">☰</button>
+    <a href="#/" class="brand">Study<span>Hub</span></a>
+    <button id="quick-theme" aria-label="Changer de thème">◐</button>
+  </header>
+  <div class="shell">
+    <aside id="sidebar" class="sidebar">
+      <a class="brand desktop-brand" href="#/">Study<span>Hub</span><small>ACADEMY · PLATEFORME PRIVÉE</small></a>
+      <p class="side-label">APPRENDRE</p>
+      <nav aria-label="Navigation principale">
+        <a href="#/" data-nav="/">⌂ <span>Accueil</span></a>
+        <a href="#/global" data-nav="/global">▤ <span>Résumé global</span></a>
+        <a href="#/must-learn" data-nav="/must-learn">★ <span>À apprendre par cœur</span></a>
+        <a href="#/quiz" data-nav="/quiz">◎ <span>Quiz global</span></a>
+        <a href="#/exam" data-nav="/exam">◷ <span>Mode examen</span></a>
+        <a href="#/stats" data-nav="/stats">▥ <span>Progression</span></a>
+      </nav>
+      <a id="admin-nav" class="admin-nav" href="#/admin" hidden>▦ <span>Administration</span></a>
+      <div class="side-bottom">
+        <div class="member-box">
+          <span id="member-avatar" class="member-avatar">S</span>
+          <div>
+            <strong id="member-label">Mode local</strong>
+            <small id="member-role">ESPACE PERSONNEL</small>
+          </div>
+        </div>
+        <button id="logout" class="side-btn" hidden>↪ Déconnexion</button>
+        <p class="side-label">PRÉFÉRENCES</p>
+        <button id="theme" class="side-btn">◐ <span>Thème sombre / clair</span></button>
+        <label class="font-label" for="font">Taille du texte
+          <select id="font">
+            <option value="normal">Normale</option>
+            <option value="large">Grande</option>
+            <option value="xl">Très grande</option>
+          </select>
+        </label>
+        <button id="import-data" class="side-btn" hidden>↥ <span>Importer JSON</span></button>
+        <button id="reset-data" class="side-btn" hidden>↺ <span>Revenir aux cours locaux</span></button>
+        <input type="file" id="data-file" accept=".json,application/json" hidden>
+        <a class="side-btn" href="#/privacy">⚑ <span>Confidentialité</span></a>
+        <p class="local-note" id="storage-note">● Progression enregistrée sur cet appareil</p>
+        <p class="signature-note">Conçu et développé par Sara Hammadou</p>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div class="topbar">
+        <form id="search-form" role="search">
+          <label class="sr-only" for="search">Recherche globale</label>
+          <input id="search" type="search" placeholder="Rechercher dans les cours…" autocomplete="off">
+          <button type="submit" aria-label="Lancer la recherche">Rechercher</button>
+        </form>
+        <span id="offline" class="status">Initialisation…</span>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <div id="view" aria-live="polite"><p>Chargement sécurisé…</p></div>
+      <footer class="app-footer">
+        <span>StudyHub Academy</span>
+        <span>·</span>
+        <a href="#/privacy">Politique de confidentialité</a>
+        <span>·</span>
+        <span>Conçu et développé par Sara Hammadou</span>
+      </footer>
+    </main>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
